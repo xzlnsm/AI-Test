@@ -3,10 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "qa": "src/qa_agent/cli.ts"
+  },
   "engines": {
     "node": ">=24.0.0"
   },
   "scripts": {
+    "qa": "node src/qa_agent/cli.ts",
     "lint": "biome check . && tsc --noEmit",
     "test": "node --test",
     "check": "npm run lint && npm test && npm run lint:cases --if-present",
@@ -15,6 +19,12 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "@types/node": "24.19.5",
+    "@types/write-file-atomic": "4.0.3",
     "typescript": "7.1.2"
+  },
+  "dependencies": {
+    "write-file-atomic": "7.0.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
   }
 }
