@@ -1,0 +1,24 @@
+# 私密配置与密钥：绝不入库
+secrets/
+config/env.local.yaml
+*.local.yaml
+*.local.yml
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+# 可能含敏感信息的执行产物
+traces/
+videos/
+*.har
+.playwright-mcp/
+screenshots/
+evidence/
+/results/*
+!/results/.gitkeep
+/index/*
+!/index/.gitkeep

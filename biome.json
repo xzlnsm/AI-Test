@@ -1,0 +1,24 @@
+{
+  "files": {
+    "includes": [
+      "**/*.ts",
+      "**/*.mjs",
+      "*.json",
+      "!package-lock.json",
+      "!!**/node_modules",
+      "!!**/secrets",
+      "!!**/results",
+      "!!**/.playwright-mcp"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "semicolons": "asNeeded",
+      "quoteStyle": "single"
+    }
+  }
+}
