@@ -1,0 +1,20 @@
+{
+  "name": "qa-agent-framework",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "lint": "biome check . && tsc --noEmit",
+    "test": "node --test",
+    "check": "npm run lint && npm test && npm run lint:cases --if-present",
+    "hooks:install": "git config --local core.hooksPath .githooks"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  }
+}
