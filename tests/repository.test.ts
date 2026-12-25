@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 
 test('架构列出的模块和运行目录均可用', () => {
@@ -58,16 +58,21 @@ test('本地私密配置、原始截图和浏览器产物均被 Git 忽略', () 
 })
 
 test('即使使用 git add -f，也拒绝跟踪被项目排除的文件', () => {
+  const localRules = execFileSync('git', ['rev-parse', '--git-path', 'info/exclude'], {
+    encoding: 'utf8',
+  }).trim()
+  const excludeFiles = ['.gitignore']
+  if (existsSync(localRules)) excludeFiles.push(localRules)
   const tracked = execFileSync('git', [
     'ls-files',
     '--cached',
     '--ignored',
-    '--exclude-from=.gitignore',
+    ...excludeFiles.map((file) => `--exclude-from=${file}`),
     '-z',
   ])
   assert.equal(
     tracked.length,
     0,
-    '暂存区含应忽略的本地文件，请用 git ls-files -ci --exclude-from=.gitignore 定位',
+    '暂存区含应忽略的本地文件，请用 git ls-files -ci --exclude-standard 定位',
   )
 })

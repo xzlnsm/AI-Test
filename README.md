@@ -26,7 +26,7 @@ git switch --no-track -c wp-03/config origin/main
 git push -u origin HEAD
 ```
 
-在 PR 中逐条给出验收证据。GitHub Actions 对 PR 和主分支推送运行 `qa-check`。引入新依赖前先比较可复用的开源项目、维护成本和许可证。
+在 PR 中逐条给出验收证据。GitHub Actions 对 PR 和主分支推送运行 `qa-check`。合并前同步最新主分支并通过该检查。引入新依赖前先比较可复用的开源项目、维护成本和许可证。
 
 ## 目录约定
 
@@ -43,6 +43,8 @@ git push -u origin HEAD
 | `tests/`、`deploy/` | 测试和部署文件 |
 
 试跑期间允许在测试环境直接保存页面截图原图，证据保存在本地 `evidence/`。报告只引用文件名。页面结构快照、文本日志和报告正文中的敏感值需要脱敏。请勿将真实业务数据或截图写入公开仓库。
+
+本地专用资料可放在仓库外，或在当前仓库的 `.git/info/exclude` 中排除。提交前检查同时读取项目根目录的 `.gitignore` 和该本地文件。远端 CI 只能核对随仓库分发的规则。
 
 ### 模块
 
