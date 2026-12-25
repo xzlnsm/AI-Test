@@ -16,5 +16,9 @@
     "@biomejs/biome": "2.6.12",
     "@types/node": "24.19.5",
     "typescript": "7.1.2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "openai": "7.82.1"
   }
 }
